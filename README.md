@@ -33,15 +33,8 @@
 Пакет устанавливается в виртуальное окружение с помощью `pip` напрямую из репозитория GitHub:
 
 ```bash
-pip install 
+pip install https://github.com/BioSergo/Course-python
 ```
 
-Или локально из скачанной папки проекта:
-
-```bash
-git clone https://github.com
-cd Course-python
-pip install .
-```
 
 ---
