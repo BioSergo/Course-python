@@ -40,10 +40,10 @@ pip git+https://github.com/BioSergo/Course-python.git
 
 ## Запуск из командной строки
 
-После установки пакета программу можно запустить через модуль `cli`, передав путь к `.txt` файлу с текстом песни:
+После установки пакета программу можно запустить вызвав `song-analyzer` и передав путь к `.txt` файлу с текстом песни:
 
 ```bash
-python -m Song_text_analyzer.cli -f song.txt
+song-analyzer -f song.txt
 ```
 
 Дополнительные параметры:
