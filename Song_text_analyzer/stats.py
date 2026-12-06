@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 
-from collections import Counter
 from .lyrics import Lyrics
 
+MIN_PALINDROME_WORD_LENGTH = 3
+REVERSE_NUMBER = -1
 
 def is_palindrome(word):
     """
@@ -11,9 +12,9 @@ def is_palindrome(word):
     :param word: Слово для проверки.
     :return: True, если слово читается одинаково в обоих направлениях, иначе False.
     """
-    if len(word) < 3:
+    if len(word) < MIN_PALINDROME_WORD_LENGTH:
         return False
-    return word == word[::-1]
+    return word == word[::REVERSE_NUMBER]
 
 
 class Stats(Lyrics):
@@ -21,7 +22,7 @@ class Stats(Lyrics):
     Класс для анализа текста песни.
     """
 
-    def count_lines(self):
+    def count_lines(self) :
         """
         Подсчитывает количество непустых строк в песне.
 
@@ -31,7 +32,7 @@ class Stats(Lyrics):
             self.split_lines()
         return len(self._lines)
 
-    def count_words(self) -> int:
+    def count_words(self):
         """
         Подсчитывает общее количество слов в песне.
 
@@ -41,7 +42,7 @@ class Stats(Lyrics):
             self.extract_words()
         return len(self._words)
 
-    def count_unique_words(self) -> int:
+    def count_unique_words(self):
         """
         Подсчитывает количество уникальных слов в песне.
 
@@ -51,19 +52,8 @@ class Stats(Lyrics):
             self.extract_words()
         return len(set(self._words))
 
-    def get_most_common_words(self, top_n: int = 5) -> list[tuple[str, int]]:
-        """
-        Находит наиболее часто встречающиеся слова в тексте.
 
-        :param top_n: Количество самых частых слов для вывода (по умолчанию 5).
-        :return: Список кортежей вида (слово, количество_вхождений).
-        """
-        if not self._words:
-            self.extract_words()
-        counter = Counter(self._words)
-        return counter.most_common(top_n)
-
-    def find_palindromes(self) -> list[str]:
+    def find_palindromes(self):
         """
         Находит все уникальные слова-палиндромы в тексте песни.
 

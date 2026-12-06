@@ -2,60 +2,33 @@
 
 import re
 
+PATTERN = r"[^\w\s-]"
 
-def clean_word(word: str) -> str:
+def clean_word(word):
     """Очищает слово от знаков препинания и переводит в нижний регистр.
 
     :param word: Исходное слово из текста.
     :return: Очищенное слово в нижнем регистре.
     """
-    return re.sub(r"[^\w\s-]", "", word).lower()
+    return re.sub(PATTERN, "", word).lower()
 
 class Lyrics:
-    """Базовый класс для хранения и первичной обработки текста песни.
+    """
+    Базовый класс для хранения и обработки текста песни.
 
-        :param text: Исходный текст песни (по умолчанию пустая строка).
-        """
-
-    def __init__(self, text: str = ""):
+    """
+    def __init__(self, text):
         """Инициализирует объект текста песни.
 
         :param text: Исходный текст песни.
         """
+        self._text = ""
         self._text = text
         self._lines = []
         self._words = []
 
-    def load_from_file(self, filepath: str, encoding: str = "utf-8"):
-        """
-        Загружает текст песни из текстового файла.
-
-        :param filepath: Путь к файлу с текстом песни.
-        :param encoding: Кодировка файла (по умолчанию 'utf-8').
-        """
-        with open(filepath, "r", encoding=encoding) as file:
-            self._text = file.read()
-
-    def split_lines(self) -> list[str]:
-        """
-        Разбивает текст на строки и сохраняет в атрибут.
-
-        :return: Список очищенных от крайних пробелов непустых строк.
-        """
-        self._lines = [line.strip() for line in self._text.splitlines() if line.strip()]
-        return self._lines
-
-    def extract_words(self) -> list[str]:
-        """
-        Извлекает очищенные слова из текста и сохраняет в атрибут.
-
-        :return: Список слов в нижнем регистре без знаков препинания.
-        """
-        raw_words = self._text.split()
-        self._words = [clean_word(w) for w in raw_words if clean_word(w)]
-        return self._words
-
-    def get_text(self) -> str:
+    @property
+    def text(self):
         """
         Возвращает исходный текст песни.
 
@@ -63,7 +36,19 @@ class Lyrics:
         """
         return self._text
 
-    def get_lines(self) -> list[str]:
+    @text.setter
+    def text(self, new_text):
+        """
+        Сеттер: устанавливает новый текст и сбрасывает старые строки и слова.
+
+        :param new_text: Новый текст песни.
+        """
+        self._text = new_text
+        self._lines = []
+        self._words = []
+
+    @property
+    def lines(self):
         """
         Возвращает список строк песни.
 
@@ -71,7 +56,8 @@ class Lyrics:
         """
         return self._lines
 
-    def get_words(self) -> list[str]:
+    @property
+    def words(self):
         """
         Возвращает список слов песни.
 
@@ -79,6 +65,44 @@ class Lyrics:
         """
         return self._words
 
+    def load_from_file(self, filepath):
+        """
+        Загружает текст песни из текстового файла.
+
+        :param filepath: Путь к файлу с текстом песни.
+        """
+        with open(filepath, "r", encoding="utf-8") as file:
+            self.text = file.read()
+
+    def split_lines(self):
+        """
+        Разбивает текст на строки и сохраняет в атрибут.
+
+        :return: Список очищенных от крайних пробелов непустых строк.
+        """
+        self._lines = []
+        split_lines = self._text.splitlines()
+        for line in split_lines:
+            raw_line = line.strip()
+            if raw_line:
+                self._lines.append(raw_line)
+
+        return self._lines
+
+    def extract_words(self):
+        """
+        Извлекает очищенные слова из текста и сохраняет в атрибут.
+
+        :return: Список слов в нижнем регистре без знаков препинания.
+        """
+        raw_words = self._text.split()
+        self._words = []
+        for w in raw_words:
+            word = clean_word(w)
+            if word:
+                self._words.append(word)
+
+        return self._words
 
 if __name__ == "__main__":
     pass
