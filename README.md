@@ -24,7 +24,7 @@ Python-пакет для анализа песен — подсчёта стат
 Пакет устанавливается с помощью `pip` напрямую из репозитория GitHub:
 
 ```bash
-pip git+https://github.com/BioSergo/song_text_analyzer.git
+pip install git+https://github.com/BioSergo/song_text_analyzer.git
 ```
 
 После установки пакета программу можно запустить просто вызвав `song-analyzer` и передав путь к `.txt` файлу с текстом песни:
