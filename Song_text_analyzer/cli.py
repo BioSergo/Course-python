@@ -42,7 +42,7 @@ def main(filepath, suffix):
     if palindromes:
         print(f"\n5. Палиндромы: {STANDARD_DELIMITED.join(palindromes)}")
     else:
-        print('не найдены')
+        print('\n5. Палиндромы не найдены')
 
     try:
         rhyme_analyzer = RhymeAnalyzer(song_text, suffix)
@@ -85,7 +85,7 @@ def parser_cli():
     main(args.file, args.suffix)
 
 if __name__ == "__main__":
-   pass
+    pass
 
 
 
