@@ -5,7 +5,7 @@ Python-пакет для анализа песен — подсчёта стат
 
 
 ## Requirements
-* Python версии 3.15 и выше.
+* Python версии 3.14.5 и выше.
 * Встроенные библиотеки python: argparse.
 
 ## What package can do
