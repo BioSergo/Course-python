@@ -30,7 +30,7 @@ pip install git+https://github.com/BioSergo/song_text_analyzer.git
 После установки пакета программу можно запустить просто вызвав `song-analyzer` и передав путь к `.txt` файлу с текстом песни:
 
 ```bash
-song-analyzer -f song.txt
+song_analyzer -f song.txt
 ```
 
 Флаги:
