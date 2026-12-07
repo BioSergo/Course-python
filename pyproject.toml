@@ -5,14 +5,14 @@ build-backend = "hatchling.build"
 
 [project]
 
-name = "Song_text_analyzer"
+name = "song_text_analyzer"
 version = "0.0.2"
 authors = [
     { name="Sergey Kushkov", email="kushkov.sd@edu.spbstu.ru" },
 ]
 description = "Анализирует текст песен и собирает базовую статистику."
 readme = "README.md"
-requires-python = ">=3.14.5"
+requires-python = ">=3.14"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -24,4 +24,8 @@ license-files = ["LICEN[CS]E*"]
 Repository = "https://github.com/BioSergo/Course-python.git"
 
 [project.scripts]
-song-analyzer = "Song_text_analyzer.cli:parser_cli"
+song_analyzer = "song_text_analyzer.cli:parser_cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/song_text_analyzer"]
+
