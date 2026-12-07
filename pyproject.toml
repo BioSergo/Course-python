@@ -6,13 +6,13 @@ build-backend = "hatchling.build"
 [project]
 
 name = "song_text_analyzer"
-version = "0.0.2"
+version = "0.0.3"
 authors = [
     { name="Sergey Kushkov", email="kushkov.sd@edu.spbstu.ru" },
 ]
 description = "Анализирует текст песен и собирает базовую статистику."
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.9"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",

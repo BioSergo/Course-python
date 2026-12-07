@@ -5,7 +5,7 @@ Python-пакет для анализа песен — подсчёта стат
 
 
 ## Requirements
-* Python версии 3.14.5 и выше.
+* Python версии 3.9 и выше.
 * Встроенные библиотеки python: argparse.
 
 ## What package can do
@@ -27,7 +27,7 @@ Python-пакет для анализа песен — подсчёта стат
 pip install git+https://github.com/BioSergo/song_text_analyzer.git
 ```
 
-После установки пакета программу можно запустить просто вызвав `song-analyzer` и передав путь к `.txt` файлу с текстом песни:
+После установки пакета программу можно запустить просто вызвав `song_analyzer` и передав путь к `.txt` файлу с текстом песни:
 
 ```bash
 song_analyzer -f song.txt
